@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Área de Cuadrado</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #000;
+      color: #0040ff;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 10px;
+      border: 3px solid #0040ff;
+      overflow: hidden;
+    }
+
+    header {
+      background: #0040ff;
+      color: #000;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      color: #000;
+    }
+
+    .section {
+      padding: 30px;
+      border-bottom: 3px solid #0040ff;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      color: #0040ff;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      border-left: 5px solid #0040ff;
+      padding-left: 15px;
+    }
+
+    .explanation {
+      background: #000;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 2px solid #0040ff;
+    }
+
+    .example-box {
+      background: #0040ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      border-left: 4px solid #000;
+      color: #000;
+    }
+
+    .calculator-box {
+      background: #000;
+      padding: 30px;
+      border-radius: 10px;
+      margin: 20px 0;
+      border: 3px solid #0040ff;
+      text-align: center;
+      color: #0040ff;
+    }
+
+    .input-group {
+      margin: 25px 0;
+    }
+
+    .input-group label {
+      display: block;
+      color: #0040ff;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      max-width: 300px;
+      padding: 15px;
+      font-size: 1.3em;
+      border: 3px solid #0040ff;
+      border-radius: 8px;
+      text-align: center;
+      background: #000;
+      color: #0040ff;
+    }
+
+    .big-button {
+      padding: 20px 40px;
+      font-size: 1.3em;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s;
+    }
+
+    .btn-blue {
+      background: #0040ff;
+      color: #000;
+    }
+
+    .btn-blue:hover {
+      background: #000;
+      color: #0040ff;
+      transform: scale(1.05);
+    }
+
+    .btn-black {
+      background: #000;
+      color: #0040ff;
+    }
+
+    .btn-black:hover {
+      background: #0040ff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    .result-box {
+      background: #0040ff;
+      color: #000;
+      padding: 25px;
+      border-radius: 10px;
+      margin: 25px 0;
+      font-size: 1.4em;
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .visual-square {
+      margin: 30px auto;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 300px;
+    }
+
+    .square-container {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    #square {
+      border: 4px solid #0040ff;
+      background: #000;
+      transition: all 0.3s ease;
+      width: 200px;
+      height: 200px;
+      max-width: 80vw;
+      max-height: 80vw;
+    }
+
+    .measurement {
+      position: absolute;
+      color: #0040ff;
+      font-weight: bold;
+      font-size: 1.1em;
+      background: #000;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 2px solid #0040ff;
+      white-space: nowrap;
+    }
+
+    .measurement-top {
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .measurement-left {
+      left: -65px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    ul {
+      color: #0040ff;
+      margin-left: 25px;
+      list-style: square;
+    }
+
+    .tip-box {
+      background: #000;
+      border: 2px solid #0040ff;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      color: #0040ff;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.6em; }
+      h2 { font-size: 1.4em; }
+      #square { width: 150px; height: 150px; }
+      .measurement-left { left: -55px; }
+      .measurement-top { top: -35px; }
+    }
+
+    @media (max-width: 480px) {
+      .big-button {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1em;
+      }
+      #square { width: 120px; height: 120px; }
+      .measurement-left { left: -45px; font-size: 0.9em; }
+      .measurement-top { top: -30px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📐 Calculadora de Área de Cuadrado</h1>
+      <p class="subtitle">Aprende a Calcular Áreas de Forma Fácil</p>
+    </header>
+
+    <div class="section">
+      <h2>Pruébalo Tú Mismo</h2>
+      <div class="calculator-box">
+        <div class="input-group">
+          <label>¿Cuánto mide el lado del cuadrado?</label>
+          <input type="number" id="ladoInput" placeholder="Ejemplo: 5" min="0" step="0.01">
+        </div>
+        <button class="big-button btn-blue" onclick="calcularArea()">🧮 Calcular Área</button>
+        <button class="big-button btn-black" onclick="limpiar()">🔄 Limpiar</button>
+        <div class="result-box" id="resultado">
+          <div id="resultadoTexto"></div>
+        </div>
+      </div>
+      <h3 style="color:#0040ff; text-align:center;">Visualización del Cuadrado</h3>
+      <div class="visual-square">
+        <div class="square-container">
+          <div class="measurement measurement-top" id="medidaTop">Lado: 0</div>
+          <div id="square"></div>
+          <div class="measurement measurement-left" id="medidaLeft">Lado: 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJEMPLOS PRÁCTICOS -->
+    <div class="section">
+      <h2>Ejemplos Paso a Paso</h2>
+      <div class="explanation">
+        <h3>Ejemplo 1: Una baldosa pequeña</h3>
+        <div class="example-box">
+          <strong>Dato:</strong> Cada lado mide 10 cm<br><br>
+          <strong>Cálculo:</strong> Área = 10 × 10 = 100 cm²<br><br>
+          <strong>Respuesta:</strong> La baldosa ocupa 100 cm²
+        </div>
+      </div>
+
+      <div class="explanation">
+        <h3>Ejemplo 2: Una habitación cuadrada</h3>
+        <div class="example-box">
+          <strong>Dato:</strong> Cada lado mide 4 m<br><br>
+          <strong>Cálculo:</strong> Área = 4 × 4 = 16 m²<br><br>
+          <strong>Respuesta:</strong> La habitación tiene 16 m²
+        </div>
+      </div>
+
+      <div class="explanation">
+        <h3>Ejemplo 3: Un terreno cuadrado</h3>
+        <div class="example-box">
+          <strong>Dato:</strong> Cada lado mide 25 m<br><br>
+          <strong>Cálculo:</strong> Área = 25 × 25 = 625 m²<br><br>
+          <strong>Respuesta:</strong> El terreno tiene 625 m²
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>¿Por qué multiplicamos lado × lado?</strong><br>
+        Porque estamos llenando el cuadrado con cuadraditos pequeños.
+      </div>
+    </div>
+
+    <!-- EXPLICACIÓN DEL CÓDIGO -->
+    <div class="section">
+      <h2>¿Cómo está programado?</h2>
+      <div class="explanation">
+        <h3>El código en Java usa estos elementos:</h3>
+        <div class="example-box">
+          <strong>Clase Cuadrado:</strong><br>
+          Guarda el lado y calcula el área.<br>
+          Usa <code>Math.pow(lado, 2)</code> para elevar el lado al cuadrado.
+        </div>
+
+        <div class="example-box">
+          <strong>Código simplificado de la interfaz:</strong><br><br>
+          <code style="color:#0040ff;">
+          float lado = Float.parseFloat(txtLado.getText());<br>
+          Cuadrado c = new Cuadrado(lado);<br>
+          float area = c.hallarArea();<br>
+          JOptionPane.showMessageDialog(this, "El área es: " + area);
+          </code>
+        </div>
+      </div>
+    </div>
+
+    <!-- APLICACIONES -->
+    <div class="section">
+      <h2>¿Para qué sirve esto?</h2>
+      <div class="explanation">
+        <h3>Usos en la vida real:</h3>
+        <ul>
+          <li><strong>Construcción:</strong> Calcular el área de una habitación</li>
+          <li><strong>Jardinería:</strong> Medir el césped de un jardín</li>
+          <li><strong>Decoración:</strong> Calcular pintura o papel tapiz</li>
+          <li><strong>Agricultura:</strong> Medir terrenos</li>
+          <li><strong>Arte:</strong> Calcular tamaño de lienzos</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <strong>Dato curioso:</strong> Los egipcios ya usaban cálculos de área para medir terrenos tras las crecidas del Nilo.
+      </div>
+    </div>
+
+    <!-- ESTRUCTURA DEL PROYECTO -->
+    <div class="section">
+      <h2>Estructura del Proyecto Java</h2>
+      <div class="explanation">
+        <div class="example-box">
+          <strong>📁 Clases/Cuadrado.java:</strong> Lógica del cuadrado
+        </div>
+        <div class="example-box">
+          <strong>📁 Vista/CPrincipal.java:</strong> Ventana principal
+        </div>
+        <div class="example-box">
+          <strong>📁 com/mycompany/cejemplo03/CEjemplo03.java:</strong> Método main
+        </div>
+        <div class="example-box">
+          <strong>📄 pom.xml:</strong> Configuración Maven
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calcularArea() {
+      const ladoInput = document.getElementById('ladoInput');
+      const lado = parseFloat(ladoInput.value);
+
+      if (isNaN(lado) || lado <= 0) {
+        alert('Por favor, escribe un número válido mayor que 0');
+        return;
+      }
+
+      const area = Math.pow(lado, 2);
+      const resultadoBox = document.getElementById('resultado');
+      const resultadoTexto = document.getElementById('resultadoTexto');
+
+      resultadoTexto.innerHTML = `
+        <strong>✅ Resultado:</strong><br><br>
+        Si cada lado mide <strong>${lado}</strong> unidades<br>
+        <div style="font-size: 1.6em; margin: 15px 0;">
+          Área = ${lado} × ${lado} = <strong>${area.toFixed(2)}</strong> unidades²
+        </div>
+      `;
+
+      resultadoBox.classList.add('show');
+      actualizarCuadrado(lado);
+    }
+
+    function actualizarCuadrado(lado) {
+      const square = document.getElementById('square');
+      const medidaTop = document.getElementById('medidaTop');
+      const medidaLeft = document.getElementById('medidaLeft');
+
+      const escala = Math.min(300, Math.max(50, lado * 20));
+      square.style.width = escala + 'px';
+      square.style.height = escala + 'px';
+      medidaTop.textContent = `Lado: ${lado}`;
+      medidaLeft.textContent = `Lado: ${lado}`;
+    }
+
+    function limpiar() {
+      document.getElementById('ladoInput').value = '';
+      const resultadoBox = document.getElementById('resultado');
+      resultadoBox.classList.remove('show');
+      const square = document.getElementById('square');
+      square.style.width = '200px';
+      square.style.height = '200px';
+      document.getElementById('medidaTop').textContent = 'Lado: 0';
+      document.getElementById('medidaLeft').textContent = 'Lado: 0';
+    }
+
+    document.getElementById('ladoInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') calcularArea();
+    });
+  </script>
+</body>
+</html>
